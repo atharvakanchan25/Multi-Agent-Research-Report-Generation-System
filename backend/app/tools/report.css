@@ -1,0 +1,143 @@
+/* ── Page layout ─────────────────────────────────────────────────────────── */
+@page {
+    size: A4;
+    margin: 2.5cm 2cm 2.5cm 2cm;
+
+    @top-center {
+        content: string(report-title);
+        font-size: 9pt;
+        color: #666;
+        border-bottom: 0.5pt solid #ccc;
+        padding-bottom: 4pt;
+    }
+
+    @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-size: 9pt;
+        color: #666;
+    }
+
+    @bottom-left {
+        content: string(run-date);
+        font-size: 9pt;
+        color: #666;
+    }
+}
+
+/* ── Base typography ─────────────────────────────────────────────────────── */
+body {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.65;
+    color: #1a1a1a;
+}
+
+/* ── Cover / title block ─────────────────────────────────────────────────── */
+.cover {
+    text-align: center;
+    padding: 3cm 0 2cm 0;
+    page-break-after: always;
+}
+
+.cover h1 {
+    font-size: 22pt;
+    font-weight: bold;
+    color: #1a1a2e;
+    margin-bottom: 0.5cm;
+    string-set: report-title content();
+}
+
+.cover .meta {
+    font-size: 10pt;
+    color: #555;
+    margin-top: 1cm;
+    string-set: run-date content();
+}
+
+.cover .confidence-badge {
+    display: inline-block;
+    margin-top: 0.8cm;
+    padding: 4pt 12pt;
+    border-radius: 4pt;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.confidence-high  { background: #d4edda; color: #155724; }
+.confidence-med   { background: #fff3cd; color: #856404; }
+.confidence-low   { background: #f8d7da; color: #721c24; }
+
+/* ── Headings ────────────────────────────────────────────────────────────── */
+h1 { font-size: 18pt; color: #1a1a2e; margin-top: 0; page-break-after: avoid; }
+h2 { font-size: 14pt; color: #1a1a2e; margin-top: 1.2em; border-bottom: 1pt solid #ddd; padding-bottom: 3pt; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #333; margin-top: 1em; page-break-after: avoid; }
+
+/* ── Body content ────────────────────────────────────────────────────────── */
+p  { margin: 0.5em 0 0.8em 0; text-align: justify; }
+ul, ol { margin: 0.4em 0 0.8em 1.5em; }
+li { margin-bottom: 0.3em; }
+
+/* ── Inline citations ────────────────────────────────────────────────────── */
+.citation-ref {
+    color: #0066cc;
+    font-size: 9pt;
+    vertical-align: super;
+    text-decoration: none;
+}
+
+/* ── Fact-check callout boxes ────────────────────────────────────────────── */
+.callout {
+    border-left: 3pt solid;
+    padding: 6pt 10pt;
+    margin: 0.8em 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+}
+.callout-warning { border-color: #f0ad4e; background: #fffbf0; }
+.callout-info    { border-color: #5bc0de; background: #f0faff; }
+
+/* ── References section ──────────────────────────────────────────────────── */
+.references {
+    page-break-before: always;
+}
+
+.references h2 {
+    font-size: 14pt;
+    margin-bottom: 0.8em;
+}
+
+.reference-item {
+    font-size: 9.5pt;
+    margin-bottom: 0.5em;
+    padding-left: 2em;
+    text-indent: -2em;
+    line-height: 1.4;
+}
+
+.reference-item a {
+    color: #0066cc;
+    word-break: break-all;
+}
+
+.reference-item .source-badge {
+    display: inline-block;
+    font-size: 8pt;
+    padding: 1pt 5pt;
+    border-radius: 3pt;
+    margin-left: 4pt;
+    vertical-align: middle;
+}
+
+.badge-web          { background: #e3f2fd; color: #1565c0; }
+.badge-vector_store { background: #f3e5f5; color: #6a1b9a; }
+
+/* ── Metadata footer table ───────────────────────────────────────────────── */
+.run-meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin-top: 1cm;
+    color: #555;
+}
+.run-meta td { padding: 3pt 6pt; border: 0.5pt solid #ddd; }
+.run-meta td:first-child { font-weight: bold; width: 35%; }

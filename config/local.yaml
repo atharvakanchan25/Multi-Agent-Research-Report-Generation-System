@@ -1,0 +1,36 @@
+llm:
+  provider: ollama          # ollama | openai | anthropic
+  model: llama3.2:3b
+  temperature: 0.3
+  max_tokens: 4096
+  base_url: http://localhost:11434
+
+embeddings:
+  provider: sentence-transformers
+  model: all-MiniLM-L6-v2
+
+search:
+  primary: duckduckgo       # tavily | duckduckgo  (no key needed for duckduckgo)
+  fallback: duckduckgo
+  max_results: 5
+
+vector_store:
+  provider: chromadb
+  host: localhost
+  port: 8001                # mapped port in docker-compose (8001:8000)
+  collection: research_docs
+
+agents:
+  max_research_agents: 3    # parallel researcher cap
+  max_iterations: 5         # per-agent loop limit
+  retry_attempts: 3
+  retry_backoff_seconds: 2
+
+guardrails:
+  max_input_length: 2000
+  enable_pii_scrub: true
+  enable_content_moderation: true
+
+cost_tracking:
+  enabled: true
+  log_per_agent: true

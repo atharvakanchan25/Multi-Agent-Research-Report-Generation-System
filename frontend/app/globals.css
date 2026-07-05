@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand: #1a1a2e;
+  }
+}
+
+/* prose overrides for report viewer */
+@layer utilities {
+  .prose h1 { @apply text-2xl font-bold mt-8 mb-3; }
+  .prose h2 { @apply text-xl font-semibold mt-6 mb-2 pb-1 border-b border-gray-200; }
+  .prose h3 { @apply text-base font-semibold mt-4 mb-1; }
+  .prose p  { @apply leading-relaxed text-gray-700; }
+  .prose ul { @apply list-disc pl-5 space-y-1; }
+  .prose ol { @apply list-decimal pl-5 space-y-1; }
+  .prose li { @apply text-gray-700; }
+  .prose strong { @apply font-semibold text-gray-900; }
+}
+
+/* animate-in utility */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in-from-top-2 { from { transform: translateY(-0.5rem); } to { transform: translateY(0); } }
+.animate-in { animation: fade-in 0.2s ease, slide-in-from-top-2 0.2s ease; }
